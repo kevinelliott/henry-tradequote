@@ -1,0 +1,8 @@
+{
+  "name": "henry-tradequote",
+  "version": "1.0.0",
+  "description": "Mobile-first field estimate generator for trades businesses",
+  "main": "app.js",
+  "scripts": {"start": "node app.js"},
+  "dependencies": {"express": "^4.18.0"}
+}

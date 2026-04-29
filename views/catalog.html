@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog — TradeQuote</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Nav -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a href="/" class="text-xl font-black text-orange-500">TradeQuote</a>
+        <div class="hidden sm:flex gap-1">
+          <a href="/app" class="px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 font-medium text-sm">Estimates</a>
+          <a href="/app/catalog" class="px-3 py-1.5 rounded-lg bg-orange-50 text-orange-600 font-semibold text-sm">Catalog</a>
+        </div>
+      </div>
+      <a href="/app/new" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-4 py-2 rounded-lg text-sm transition">
+        ＋ New Estimate
+      </a>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-black text-gray-900 mb-6">Item Catalog</h1>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+
+      <!-- Add New Item Form -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm sticky top-20">
+          <h2 class="font-bold text-gray-900 mb-4">Add New Item</h2>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+              <input id="newDesc" type="text" placeholder="Labor - Standard Rate"
+                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Type</label>
+              <select id="newType" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
+                <option value="labor">Labor</option>
+                <option value="material">Material</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Unit</label>
+                <input id="newUnit" type="text" placeholder="hr"
+                  class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Rate ($)</label>
+                <input id="newRate" type="number" placeholder="95.00" min="0" step="0.01"
+                  class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
+              </div>
+            </div>
+            <button onclick="addItem()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl text-sm transition">
+              ＋ Add to Catalog
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item Tables -->
+      <div class="lg:col-span-2 space-y-6">
+
+        <!-- Labor -->
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+          <div class="bg-blue-50 px-4 py-3 border-b border-blue-100">
+            <h3 class="font-bold text-blue-800 text-sm uppercase tracking-wide">⏱ Labor</h3>
+          </div>
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-xs text-gray-500 uppercase border-b border-gray-100">
+                <th class="py-2 px-4 text-left font-semibold">Description</th>
+                <th class="py-2 px-4 text-center font-semibold">Unit</th>
+                <th class="py-2 px-4 text-right font-semibold">Rate</th>
+                <th class="py-2 px-4 text-center font-semibold"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {{LABOR_ROWS}}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Materials -->
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+          <div class="bg-orange-50 px-4 py-3 border-b border-orange-100">
+            <h3 class="font-bold text-orange-800 text-sm uppercase tracking-wide">🔩 Materials</h3>
+          </div>
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-xs text-gray-500 uppercase border-b border-gray-100">
+                <th class="py-2 px-4 text-left font-semibold">Description</th>
+                <th class="py-2 px-4 text-center font-semibold">Unit</th>
+                <th class="py-2 px-4 text-right font-semibold">Rate</th>
+                <th class="py-2 px-4 text-center font-semibold"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {{MATERIAL_ROWS}}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Other -->
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+          <div class="bg-gray-50 px-4 py-3 border-b border-gray-200">
+            <h3 class="font-bold text-gray-700 text-sm uppercase tracking-wide">📋 Other</h3>
+          </div>
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-xs text-gray-500 uppercase border-b border-gray-100">
+                <th class="py-2 px-4 text-left font-semibold">Description</th>
+                <th class="py-2 px-4 text-center font-semibold">Unit</th>
+                <th class="py-2 px-4 text-right font-semibold">Rate</th>
+                <th class="py-2 px-4 text-center font-semibold"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {{OTHER_ROWS}}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    async function addItem() {
+      const desc = document.getElementById('newDesc').value.trim();
+      const type = document.getElementById('newType').value;
+      const unit = document.getElementById('newUnit').value.trim();
+      const rate = parseFloat(document.getElementById('newRate').value);
+
+      if (!desc) { alert('Description is required'); return; }
+      if (!unit) { alert('Unit is required'); return; }
+      if (isNaN(rate) || rate < 0) { alert('Valid rate is required'); return; }
+
+      const r = await fetch('/api/catalog', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ description: desc, type, unit, rate })
+      });
+      if (r.ok) location.reload();
+      else alert('Error adding item');
+    }
+
+    async function deleteCatalog(id) {
+      if (!confirm('Remove this item from the catalog?')) return;
+      const r = await fetch('/api/catalog/' + id, { method: 'DELETE' });
+      if (r.ok) location.reload();
+      else alert('Error deleting item');
+    }
+  </script>
+
+</body>
+</html>

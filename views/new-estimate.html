@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Estimate — TradeQuote</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Nav -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-40">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center gap-4">
+      <a href="/app" class="text-gray-400 hover:text-gray-600 text-xl">←</a>
+      <span class="text-lg font-bold text-gray-900">New Estimate</span>
+    </div>
+  </nav>
+
+  <main class="max-w-2xl mx-auto px-4 py-6 pb-24">
+
+    <!-- Step 1: Customer -->
+    <div class="bg-white rounded-2xl border border-gray-200 p-5 mb-4 shadow-sm">
+      <h2 class="text-xs font-bold text-orange-500 uppercase tracking-wider mb-4">Step 1 — Customer Info</h2>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Customer Name <span class="text-red-500">*</span></label>
+          <input id="customerName" type="text" placeholder="Thornwood Residence" required
+            class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-orange-400">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+            <input id="customerPhone" type="tel" placeholder="(555) 000-0000"
+              class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-orange-400">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input id="customerEmail" type="email" placeholder="customer@email.com"
+              class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-orange-400">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Service Address</label>
+          <input id="serviceAddress" type="text" placeholder="123 Main St, City CA"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-orange-400">
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Job Info -->
+    <div class="bg-white rounded-2xl border border-gray-200 p-5 mb-4 shadow-sm">
+      <h2 class="text-xs font-bold text-orange-500 uppercase tracking-wider mb-4">Step 2 — Job Details</h2>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Job Type</label>
+          <input id="jobType" type="text" list="jobTypeList" placeholder="e.g. Water Heater Replacement"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-orange-400">
+          <datalist id="jobTypeList">
+            <option value="Water Heater Replacement">
+            <option value="Emergency Pipe Repair">
+            <option value="HVAC Inspection & Tune-Up">
+            <option value="Bathroom Remodel - Rough-In Plumbing">
+            <option value="Backflow Preventer Installation">
+            <option value="AC Installation">
+            <option value="Electrical Panel Upgrade">
+            <option value="Roof Inspection">
+            <option value="Drain Cleaning">
+            <option value="Sewer Line Repair">
+            <option value="Landscaping - Full Service">
+          </datalist>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+          <textarea id="notes" rows="3" placeholder="Job site notes, special conditions, what needs doing..."
+            class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-orange-400 resize-none"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Line Items -->
+    <div class="bg-white rounded-2xl border border-gray-200 p-5 mb-4 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xs font-bold text-orange-500 uppercase tracking-wider">Step 3 — Line Items</h2>
+      </div>
+
+      <div class="flex gap-2 mb-4">
+        <button onclick="openCatalogModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 rounded-lg text-sm transition">
+          📦 Add from Catalog
+        </button>
+        <button onclick="addCustomItem()" class="flex-1 bg-orange-50 hover:bg-orange-100 text-orange-700 font-semibold py-2.5 rounded-lg text-sm transition">
+          ＋ Custom Item
+        </button>
+      </div>
+
+      <div id="lineItemsContainer" class="space-y-3 mb-4">
+        <!-- Items added dynamically -->
+      </div>
+
+      <div id="emptyItems" class="py-8 text-center text-gray-400 text-sm">
+        No line items yet. Add from catalog or create a custom item.
+      </div>
+
+      <!-- Totals -->
+      <div class="border-t border-gray-100 pt-4 mt-2 space-y-1.5">
+        <div class="flex justify-between text-sm text-gray-600">
+          <span>Subtotal</span>
+          <span id="subtotalDisplay">$0.00</span>
+        </div>
+        <div class="flex justify-between text-sm text-gray-600">
+          <span>Tax ({{TAX_RATE}}%)</span>
+          <span id="taxDisplay">$0.00</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-gray-900 pt-1.5 border-t border-gray-200">
+          <span>Total</span>
+          <span id="totalDisplay">$0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Terms -->
+    <div class="bg-white rounded-2xl border border-gray-200 p-5 mb-6 shadow-sm">
+      <h2 class="text-xs font-bold text-orange-500 uppercase tracking-wider mb-4">Step 4 — Terms &amp; Validity</h2>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Valid for (days)</label>
+          <input id="validDays" type="number" value="30" min="1" max="365"
+            class="w-32 border border-gray-300 rounded-lg px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-orange-400">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Terms</label>
+          <textarea id="terms" rows="3"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-orange-400 resize-none">{{DEFAULT_TERMS}}</textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 flex gap-3 max-w-2xl mx-auto">
+      <button onclick="saveEstimate('draft')" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 rounded-xl transition">
+        Save Draft
+      </button>
+      <button onclick="saveEstimate('sent')" class="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl transition">
+        Save &amp; Send →
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Catalog Modal -->
+  <div id="catalogModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md max-h-[70vh] flex flex-col">
+      <div class="flex items-center justify-between p-4 border-b border-gray-200">
+        <h3 class="font-bold text-gray-900">Add from Catalog</h3>
+        <button onclick="closeCatalogModal()" class="text-gray-400 hover:text-gray-600 text-xl">✕</button>
+      </div>
+      <div class="overflow-y-auto flex-1 p-2">
+        <div id="catalogItems" class="space-y-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TAX_RATE = {{TAX_RATE}};
+    let lineItems = [];
+    let itemCounter = 0;
+
+    function updateEmptyState() {
+      document.getElementById('emptyItems').style.display = lineItems.length === 0 ? '' : 'none';
+    }
+
+    function updateTotals() {
+      const subtotal = lineItems.reduce((s, li) => s + (li.qty * li.rate), 0);
+      const taxAmt = subtotal * TAX_RATE / 100;
+      const total = subtotal + taxAmt;
+      document.getElementById('subtotalDisplay').textContent = fmtMoney(subtotal);
+      document.getElementById('taxDisplay').textContent = fmtMoney(taxAmt);
+      document.getElementById('totalDisplay').textContent = fmtMoney(total);
+    }
+
+    function fmtMoney(n) {
+      return '$' + parseFloat(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderItem(li) {
+      const container = document.getElementById('lineItemsContainer');
+      const div = document.createElement('div');
+      div.id = 'item-' + li._key;
+      div.className = 'bg-gray-50 rounded-xl p-3 border border-gray-200';
+      div.innerHTML = `
+        <div class="flex items-start gap-2 mb-2">
+          <div class="flex-1">
+            <input type="text" value="${escAttr(li.description)}" placeholder="Description"
+              onchange="updateItem(${li._key}, 'description', this.value)"
+              class="w-full bg-white border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-orange-400">
+          </div>
+          <button onclick="removeItem(${li._key})" class="text-gray-400 hover:text-red-500 text-lg leading-none mt-1">×</button>
+        </div>
+        <div class="flex gap-2 items-center flex-wrap">
+          <select onchange="updateItem(${li._key}, 'type', this.value)"
+            class="bg-white border border-gray-300 rounded-lg px-2 py-1.5 text-xs text-gray-600 focus:outline-none focus:ring-1 focus:ring-orange-400">
+            <option value="labor" ${li.type==='labor'?'selected':''}>Labor</option>
+            <option value="material" ${li.type==='material'?'selected':''}>Material</option>
+            <option value="other" ${li.type==='other'?'selected':''}>Other</option>
+          </select>
+          <div class="flex items-center gap-1">
+            <input type="number" value="${li.qty}" min="0" step="0.5"
+              onchange="updateItem(${li._key}, 'qty', parseFloat(this.value)||0)"
+              class="w-16 bg-white border border-gray-300 rounded-lg px-2 py-1.5 text-sm text-center focus:outline-none focus:ring-1 focus:ring-orange-400">
+            <input type="text" value="${escAttr(li.unit)}" placeholder="unit"
+              onchange="updateItem(${li._key}, 'unit', this.value)"
+              class="w-14 bg-white border border-gray-300 rounded-lg px-2 py-1.5 text-sm text-center focus:outline-none focus:ring-1 focus:ring-orange-400">
+          </div>
+          <div class="flex items-center gap-1 text-sm text-gray-500">
+            <span>@</span>
+            <input type="number" value="${li.rate}" min="0" step="0.01"
+              onchange="updateItem(${li._key}, 'rate', parseFloat(this.value)||0)"
+              class="w-20 bg-white border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-orange-400">
+          </div>
+          <span class="ml-auto font-semibold text-gray-900 text-sm" id="liTotal-${li._key}">${fmtMoney(li.qty * li.rate)}</span>
+        </div>`;
+      container.appendChild(div);
+      updateEmptyState();
+    }
+
+    function updateItem(key, field, value) {
+      const li = lineItems.find(l => l._key === key);
+      if (!li) return;
+      li[field] = value;
+      const totalEl = document.getElementById('liTotal-' + key);
+      if (totalEl) totalEl.textContent = fmtMoney(li.qty * li.rate);
+      updateTotals();
+    }
+
+    function removeItem(key) {
+      lineItems = lineItems.filter(l => l._key !== key);
+      const el = document.getElementById('item-' + key);
+      if (el) el.remove();
+      updateEmptyState();
+      updateTotals();
+    }
+
+    function addCustomItem() {
+      const li = { _key: ++itemCounter, description: '', type: 'labor', qty: 1, unit: 'ea', rate: 0 };
+      lineItems.push(li);
+      renderItem(li);
+      updateTotals();
+    }
+
+    function addCatalogItem(item) {
+      const li = { _key: ++itemCounter, description: item.description, type: item.type, qty: 1, unit: item.unit, rate: item.rate };
+      lineItems.push(li);
+      renderItem(li);
+      updateTotals();
+      closeCatalogModal();
+    }
+
+    async function openCatalogModal() {
+      document.getElementById('catalogModal').classList.remove('hidden');
+      const state = await fetch('/api/state').then(r => r.json());
+      const container = document.getElementById('catalogItems');
+      container.innerHTML = '';
+
+      const groups = { labor: [], material: [], other: [] };
+      state.catalog.forEach(c => (groups[c.type] || groups.other).push(c));
+
+      for (const [type, items] of Object.entries(groups)) {
+        if (!items.length) continue;
+        const label = document.createElement('div');
+        label.className = 'text-xs font-bold uppercase text-gray-400 px-3 py-2';
+        label.textContent = type === 'material' ? 'Materials' : type.charAt(0).toUpperCase() + type.slice(1);
+        container.appendChild(label);
+        items.forEach(item => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left px-3 py-2.5 rounded-lg hover:bg-orange-50 flex justify-between items-center group';
+          btn.innerHTML = `
+            <div>
+              <div class="text-sm font-medium text-gray-800 group-hover:text-orange-700">${escHTML(item.description)}</div>
+              <div class="text-xs text-gray-500">${escHTML(item.unit)} · ${fmtMoney(item.rate)}</div>
+            </div>
+            <span class="text-orange-500 opacity-0 group-hover:opacity-100 text-lg">+</span>`;
+          btn.onclick = () => addCatalogItem(item);
+          container.appendChild(btn);
+        });
+      }
+    }
+
+    function closeCatalogModal() {
+      document.getElementById('catalogModal').classList.add('hidden');
+    }
+
+    async function saveEstimate(status) {
+      const name = document.getElementById('customerName').value.trim();
+      if (!name) { alert('Customer name is required'); return; }
+
+      const body = {
+        status,
+        customerName: name,
+        customerPhone: document.getElementById('customerPhone').value,
+        customerEmail: document.getElementById('customerEmail').value,
+        serviceAddress: document.getElementById('serviceAddress').value,
+        jobType: document.getElementById('jobType').value,
+        notes: document.getElementById('notes').value,
+        validDays: parseInt(document.getElementById('validDays').value) || 30,
+        terms: document.getElementById('terms').value,
+        lineItems: lineItems.map(li => ({
+          description: li.description,
+          type: li.type,
+          qty: li.qty,
+          unit: li.unit,
+          rate: li.rate
+        }))
+      };
+
+      const r = await fetch('/api/estimates', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!r.ok) { alert('Error saving estimate'); return; }
+
+      const data = await r.json();
+
+      if (status === 'sent') {
+        await navigator.clipboard.writeText(data.approvalUrl).catch(() => {});
+        showToast('Estimate sent! Approval link copied to clipboard.');
+      }
+
+      setTimeout(() => location.href = '/app/estimate/' + data.id, 800);
+    }
+
+    function showToast(msg) {
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-xl shadow-lg text-sm font-semibold z-50 text-center max-w-xs';
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+    }
+
+    function escHTML(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+    function escAttr(str) {
+      return String(str).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('catalogModal').addEventListener('click', function(e) {
+      if (e.target === this) closeCatalogModal();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradeQuote — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Nav -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a href="/" class="text-xl font-black text-orange-500">TradeQuote</a>
+        <div class="hidden sm:flex gap-1">
+          <a href="/app" class="px-3 py-1.5 rounded-lg bg-orange-50 text-orange-600 font-semibold text-sm">Estimates</a>
+          <a href="/app/catalog" class="px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 font-medium text-sm">Catalog</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/app/new" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-4 py-2 rounded-lg text-sm transition">
+          ＋ New Estimate
+        </a>
+        <button class="text-gray-400 hover:text-gray-600 text-xl" title="Settings">⚙</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+      <div class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+        <div class="text-3xl font-black text-gray-900">{{TOTAL}}</div>
+        <div class="text-sm text-gray-500 font-medium mt-1">Total</div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+        <div class="text-3xl font-black text-green-600">{{APPROVED}}</div>
+        <div class="text-sm text-gray-500 font-medium mt-1">Approved</div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+        <div class="text-3xl font-black text-blue-600">{{PENDING}}</div>
+        <div class="text-sm text-gray-500 font-medium mt-1">Pending</div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+        <div class="text-3xl font-black text-gray-500">{{DRAFT}}</div>
+        <div class="text-sm text-gray-500 font-medium mt-1">Draft</div>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex gap-2 mb-4 flex-wrap">
+      <button onclick="filterTab('all')" id="tab-all" class="tab-btn active-tab px-4 py-1.5 rounded-full text-sm font-semibold">All</button>
+      <button onclick="filterTab('draft')" id="tab-draft" class="tab-btn px-4 py-1.5 rounded-full text-sm font-semibold">Draft</button>
+      <button onclick="filterTab('sent')" id="tab-sent" class="tab-btn px-4 py-1.5 rounded-full text-sm font-semibold">Sent</button>
+      <button onclick="filterTab('approved')" id="tab-approved" class="tab-btn px-4 py-1.5 rounded-full text-sm font-semibold">Approved</button>
+      <button onclick="filterTab('declined')" id="tab-declined" class="tab-btn px-4 py-1.5 rounded-full text-sm font-semibold">Declined</button>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="bg-gray-50 border-b border-gray-200 text-xs uppercase text-gray-500 font-semibold">
+              <th class="py-3 px-4 text-left">Customer</th>
+              <th class="py-3 px-4 text-left hidden sm:table-cell">Job Type</th>
+              <th class="py-3 px-4 text-right">Amount</th>
+              <th class="py-3 px-4 text-left">Status</th>
+              <th class="py-3 px-4 text-left hidden sm:table-cell">Date</th>
+              <th class="py-3 px-4 text-left">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="estimateTable">
+            {{ROWS}}
+          </tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="hidden py-16 text-center">
+        <div class="text-4xl mb-3">📋</div>
+        <p class="text-gray-500 font-medium">No estimates in this category</p>
+      </div>
+    </div>
+
+  </main>
+
+  <style>
+    .tab-btn { color: #6b7280; background: #f3f4f6; transition: all 0.15s; }
+    .tab-btn:hover { background: #e5e7eb; }
+    .active-tab { background: #f97316 !important; color: white !important; }
+  </style>
+
+  <script>
+    let currentFilter = 'all';
+
+    function filterTab(status) {
+      currentFilter = status;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+      document.getElementById('tab-' + status).classList.add('active-tab');
+
+      const rows = document.querySelectorAll('.estimate-row');
+      let visible = 0;
+      rows.forEach(row => {
+        const show = status === 'all' || row.dataset.status === status;
+        row.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      document.getElementById('emptyState').classList.toggle('hidden', visible > 0);
+    }
+
+    async function deleteEst(id) {
+      if (!confirm('Delete this estimate?')) return;
+      const r = await fetch('/api/estimates/' + id, { method: 'DELETE' });
+      if (r.ok) location.reload();
+      else alert('Error deleting estimate');
+    }
+
+    function copyLink(token) {
+      const url = location.origin + '/approve/' + token;
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('Approval link copied!');
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-xl shadow-lg text-sm font-semibold z-50';
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2500);
+    }
+  </script>
+
+</body>
+</html>

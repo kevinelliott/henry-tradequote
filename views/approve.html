@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estimate from {{BUSINESS_NAME}}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Business Header -->
+  <header class="bg-white border-b border-gray-200">
+    <div class="max-w-xl mx-auto px-4 py-5">
+      <h1 class="text-2xl font-black text-gray-900">{{BUSINESS_NAME}}</h1>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-sm text-gray-600">
+        <span>📞 {{BUSINESS_PHONE}}</span>
+        <span>✉️ {{BUSINESS_EMAIL}}</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 py-6 pb-10">
+
+    <!-- Estimate Header -->
+    <div class="bg-white rounded-2xl border border-gray-200 p-5 mb-4 shadow-sm">
+      <div class="text-sm text-gray-500 mb-1">Estimate for</div>
+      <h2 class="text-2xl font-black text-gray-900 mb-3">{{CUSTOMER_NAME}}</h2>
+      <div class="grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
+        <div>
+          <span class="text-gray-500">Estimate #:</span>
+          <span class="font-medium text-gray-800 ml-1">{{EST_ID}}</span>
+        </div>
+        <div>
+          <span class="text-gray-500">Date:</span>
+          <span class="font-medium text-gray-800 ml-1">{{CREATED_DATE}}</span>
+        </div>
+        <div class="col-span-2">
+          <span class="text-gray-500">Service address:</span>
+          <span class="font-medium text-gray-800 ml-1">{{SERVICE_ADDRESS}}</span>
+        </div>
+        <div class="col-span-2">
+          <span class="text-gray-500">Job type:</span>
+          <span class="font-medium text-gray-800 ml-1">{{JOB_TYPE}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Line Items -->
+    <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden mb-4 shadow-sm">
+      <div class="bg-gray-50 px-4 py-3 border-b border-gray-200">
+        <h3 class="font-bold text-gray-800 text-sm uppercase tracking-wide">Scope of Work</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-xs text-gray-500 uppercase border-b border-gray-100">
+              <th class="py-2 px-3 text-left font-semibold">Description</th>
+              <th class="py-2 px-3 text-center font-semibold">Qty</th>
+              <th class="py-2 px-3 text-right font-semibold">Rate</th>
+              <th class="py-2 px-3 text-right font-semibold">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{LINE_ITEM_ROWS}}
+          </tbody>
+        </table>
+      </div>
+      <div class="border-t border-gray-100 px-4 py-3 space-y-1.5">
+        <div class="flex justify-between text-sm text-gray-600">
+          <span>Subtotal</span><span>{{SUBTOTAL}}</span>
+        </div>
+        <div class="flex justify-between text-sm text-gray-600">
+          <span>Tax ({{TAX_RATE}}%)</span><span>{{TAX_AMOUNT}}</span>
+        </div>
+        <div class="flex justify-between font-black text-gray-900 text-xl pt-2 border-t border-gray-200">
+          <span>Total</span><span>{{TOTAL}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes & Terms -->
+    <div class="bg-white rounded-2xl border border-gray-200 p-5 mb-4 shadow-sm text-sm space-y-4">
+      <div>
+        <div class="text-xs font-bold text-gray-400 uppercase mb-1.5">Notes</div>
+        <p class="text-gray-700">{{NOTES}}</p>
+      </div>
+      <div class="border-t border-gray-100 pt-4">
+        <div class="text-xs font-bold text-gray-400 uppercase mb-1.5">Terms</div>
+        <p class="text-gray-700">{{TERMS}}</p>
+      </div>
+    </div>
+
+    <!-- Approval Section (injected server-side based on status) -->
+    {{APPROVAL_SECTION}}
+
+    <!-- Contact Footer -->
+    <div class="mt-8 text-center text-sm text-gray-500">
+      <p>Questions? Call <a href="tel:{{BUSINESS_PHONE}}" class="text-orange-600 font-semibold">{{BUSINESS_PHONE}}</a></p>
+      <p class="mt-1 text-xs text-gray-400">Powered by TradeQuote</p>
+    </div>
+
+  </main>
+
+  <script>
+    async function submitApproval(token) {
+      const name = document.getElementById('approverName').value.trim();
+      const checked = document.getElementById('confirmCheck').checked;
+
+      if (!name) { alert('Please enter your name to approve.'); return; }
+      if (!checked) { alert('Please check the confirmation box.'); return; }
+
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const r = await fetch('/api/approve/' + token, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ approvedBy: name })
+      });
+
+      if (r.ok) {
+        document.getElementById('approveForm').classList.add('hidden');
+        document.getElementById('approveSuccess').classList.remove('hidden');
+      } else {
+        btn.disabled = false;
+        btn.textContent = '✓ Approve This Estimate';
+        alert('Something went wrong. Please try again.');
+      }
+    }
+  </script>
+
+</body>
+</html>

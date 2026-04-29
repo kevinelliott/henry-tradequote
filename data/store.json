@@ -1,0 +1,98 @@
+{
+  "business": {
+    "name": "Mike's Plumbing & HVAC",
+    "phone": "(555) 843-2291",
+    "email": "mike@mikesplumbing.com",
+    "address": "2847 Industrial Dr, Sacramento, CA 95820",
+    "taxRate": 8.75
+  },
+  "estimates": [
+    {
+      "id": "est_001", "token": "tkn_a1b2c3", "status": "approved",
+      "customerName": "Thornwood Residence", "customerEmail": "j.thornwood@gmail.com",
+      "customerPhone": "(555) 219-4401", "serviceAddress": "441 Thornwood Ln, Roseville CA",
+      "jobType": "Water Heater Replacement",
+      "notes": "50-gal tank, existing location in garage. Dispose of old unit.",
+      "lineItems": [
+        {"id":"li_001","description":"Water Heater - 50gal Rheem Tank","type":"material","qty":1,"unit":"ea","rate":789.00},
+        {"id":"li_002","description":"Labor - Installation","type":"labor","qty":3,"unit":"hr","rate":95.00},
+        {"id":"li_003","description":"Permit & Disposal Fee","type":"other","qty":1,"unit":"ea","rate":125.00}
+      ],
+      "subtotal": 1199.00, "taxRate": 8.75, "taxAmount": 69.92, "total": 1268.92,
+      "validDays": 30, "createdAt": "2026-04-20T10:00:00Z", "sentAt": "2026-04-20T10:15:00Z",
+      "approvedAt": "2026-04-20T14:32:00Z", "approvedBy": "J. Thornwood",
+      "terms": "50% deposit required before work begins. Balance due on completion."
+    },
+    {
+      "id": "est_002", "token": "tkn_d4e5f6", "status": "sent",
+      "customerName": "Cedar Oak Apartments", "customerEmail": "maintenance@cedaroak.com",
+      "customerPhone": "(555) 773-0082", "serviceAddress": "1200 Cedar Oak Blvd, Unit 14B, Folsom CA",
+      "jobType": "Emergency Pipe Repair",
+      "notes": "Burst copper supply line under kitchen sink. Tenant reported flooding.",
+      "lineItems": [
+        {"id":"li_004","description":"Service Call - Emergency","type":"labor","qty":1,"unit":"ea","rate":145.00},
+        {"id":"li_005","description":"Labor - Emergency Rate","type":"labor","qty":2,"unit":"hr","rate":145.00},
+        {"id":"li_006","description":"Copper Pipe & Fittings","type":"material","qty":1,"unit":"ea","rate":68.00}
+      ],
+      "subtotal": 503.00, "taxRate": 0, "taxAmount": 0, "total": 503.00,
+      "validDays": 14, "createdAt": "2026-04-25T08:00:00Z", "sentAt": "2026-04-25T08:45:00Z",
+      "approvedAt": null, "approvedBy": null,
+      "terms": "Payment due within 15 days of invoice."
+    },
+    {
+      "id": "est_003", "token": "tkn_g7h8i9", "status": "sent",
+      "customerName": "Ridgeline Coffee", "customerEmail": "owner@ridgelinecoffee.com",
+      "customerPhone": "(555) 612-9900", "serviceAddress": "88 Main Street, Auburn CA",
+      "jobType": "HVAC Inspection & Tune-Up",
+      "notes": "Annual maintenance for 2 rooftop units. Filter replacement included.",
+      "lineItems": [
+        {"id":"li_007","description":"HVAC Inspection - Commercial Unit","type":"labor","qty":2,"unit":"ea","rate":129.00},
+        {"id":"li_008","description":"Filter Replacement - 20x25","type":"material","qty":4,"unit":"ea","rate":22.00}
+      ],
+      "subtotal": 346.00, "taxRate": 8.75, "taxAmount": 19.18, "total": 365.18,
+      "validDays": 14, "createdAt": "2026-04-27T09:00:00Z", "sentAt": "2026-04-27T09:30:00Z",
+      "approvedAt": null, "approvedBy": null, "terms": "Payment due on completion."
+    },
+    {
+      "id": "est_004", "token": "tkn_j0k1l2", "status": "draft",
+      "customerName": "Patel Residence", "customerEmail": "ravi.patel@email.com",
+      "customerPhone": "(555) 334-7821", "serviceAddress": "5590 Granite Ridge Ct, Granite Bay CA",
+      "jobType": "Bathroom Remodel - Rough-In Plumbing",
+      "notes": "Master bath addition. 2 sinks, 1 shower, 1 toilet. New runs from main stack.",
+      "lineItems": [
+        {"id":"li_009","description":"Labor - Rough-In Plumbing","type":"labor","qty":16,"unit":"hr","rate":95.00},
+        {"id":"li_010","description":"PVC Pipe & Fittings (bulk)","type":"material","qty":1,"unit":"lot","rate":340.00},
+        {"id":"li_011","description":"Permit - Plumbing","type":"other","qty":1,"unit":"ea","rate":275.00}
+      ],
+      "subtotal": 2135.00, "taxRate": 8.75, "taxAmount": 29.75, "total": 2164.75,
+      "validDays": 30, "createdAt": "2026-04-28T14:00:00Z", "sentAt": null,
+      "approvedAt": null, "approvedBy": null, "terms": "50% deposit required before work begins."
+    },
+    {
+      "id": "est_005", "token": "tkn_m3n4o5", "status": "declined",
+      "customerName": "Summit Dental Group", "customerEmail": "admin@summitdental.com",
+      "customerPhone": "(555) 901-5544", "serviceAddress": "3310 Professional Way, Rocklin CA",
+      "jobType": "Backflow Preventer Installation",
+      "notes": "DCVA required by city for medical office. 1.5-inch line.",
+      "lineItems": [
+        {"id":"li_012","description":"Backflow Preventer - Watts 007 1.5\"","type":"material","qty":1,"unit":"ea","rate":385.00},
+        {"id":"li_013","description":"Labor - Installation & Testing","type":"labor","qty":4,"unit":"hr","rate":95.00},
+        {"id":"li_014","description":"Permit & City Inspection Fee","type":"other","qty":1,"unit":"ea","rate":195.00}
+      ],
+      "subtotal": 960.00, "taxRate": 8.75, "taxAmount": 33.69, "total": 993.69,
+      "validDays": 30, "createdAt": "2026-04-15T11:00:00Z", "sentAt": "2026-04-15T11:30:00Z",
+      "approvedAt": null, "approvedBy": null, "terms": "50% deposit required before work begins."
+    }
+  ],
+  "catalog": [
+    {"id":"cat_001","description":"Labor - Standard Rate","type":"labor","unit":"hr","rate":95.00},
+    {"id":"cat_002","description":"Labor - Emergency Rate","type":"labor","unit":"hr","rate":145.00},
+    {"id":"cat_003","description":"Service Call - Standard","type":"labor","unit":"ea","rate":79.00},
+    {"id":"cat_004","description":"Service Call - Emergency","type":"labor","unit":"ea","rate":145.00},
+    {"id":"cat_005","description":"Water Heater - 40gal Tank","type":"material","unit":"ea","rate":649.00},
+    {"id":"cat_006","description":"Water Heater - 50gal Tank","type":"material","unit":"ea","rate":789.00},
+    {"id":"cat_007","description":"HVAC Filter Replacement","type":"material","unit":"ea","rate":45.00},
+    {"id":"cat_008","description":"Copper Pipe (per foot)","type":"material","unit":"ft","rate":12.00},
+    {"id":"cat_009","description":"Permit & Inspection Fee","type":"other","unit":"ea","rate":175.00}
+  ]
+}
