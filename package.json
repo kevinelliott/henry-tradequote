@@ -4,5 +4,5 @@
   "description": "Mobile-first field estimate generator for trades businesses",
   "main": "app.js",
   "scripts": {"start": "node app.js"},
-  "dependencies": {"express": "^4.18.0"}
+  "dependencies": {"express": "^4.22.2"}
 }
